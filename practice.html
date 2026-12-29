@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>題目練習 — 生科筆記 BioLab</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .quiz-prose { line-height: 1.9; letter-spacing: 0.025em; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col relative">
+    <img id="page-bg" src="assets/bg-practice-grid.jpg" alt="" aria-hidden="true" class="fixed inset-0 w-full h-full object-cover object-center opacity-35 pointer-events-none select-none z-0 transition-opacity duration-300">
+
+    <!-- Summary View Side-Margin Background Layer (Matched Sky-Blue Base + Left/Right Portraits) -->
+    <div id="quiz-summary-bg" hidden aria-hidden="true" class="fixed inset-0 pointer-events-none select-none z-0" style="background: linear-gradient(180deg, #C7DDF8 0%, #CEE4FA 42%, #E5DFF6 76%, #F3E5E7 100%);">
+      <div class="hidden xl:flex fixed top-16 bottom-0 left-0 items-center justify-center p-5" style="width: calc((100vw - min(100vw, 56rem)) / 2);">
+        <img id="summary-bg-left" src="assets/bg-quiz-summary.jpg" alt="" class="max-h-[76vh] max-w-[86%] w-auto h-auto object-contain rounded-2xl shadow-lg border-2 border-white/70 opacity-85">
+      </div>
+      <div class="hidden xl:flex fixed top-16 bottom-0 right-0 items-center justify-center p-5" style="width: calc((100vw - min(100vw, 56rem)) / 2);">
+        <img id="summary-bg-right" src="assets/bg-quiz-summary-right.jpg" alt="" class="max-h-[76vh] max-w-[86%] w-auto h-auto object-contain rounded-2xl shadow-lg border-2 border-white/70 opacity-85">
+      </div>
+    </div>
+
+    <!-- Shared App Header -->
+    <header class="sticky top-0 z-20 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-6xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <a href="index.html" class="flex items-center gap-gutter-sm text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+          <span class="w-8 h-8 rounded bg-primary text-on-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">biotech</span>
+          </span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">生科筆記 BioLab</span>
+        </a>
+
+        <nav aria-label="主要導覽" class="flex items-center gap-gutter-sm">
+          <a href="index.html" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="text-label-lg">首頁</span>
+          </a>
+          <a href="learn.html" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="text-label-lg">章節學習</span>
+          </a>
+          <a href="practice.html" aria-current="page" class="px-gutter-md py-gutter-sm rounded bg-primary-tint text-on-primary-tint font-label">
+            <span data-design-text-token="label-lg" class="text-label-lg">題目練習</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Step 1: Practice Unit Selection Grid -->
+      <section id="practice-grid-view" class="flex flex-col gap-gutter-xl">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md border-b border-outline-variant pb-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <span
+              data-component-id="badge-status"
+              data-component-type="badge"
+              data-component-variant="status"
+              role="status"
+              class="self-start inline-flex items-center px-gutter-sm py-gutter-xs rounded-xs bg-secondary-container text-on-secondary-container font-label"
+            >
+              <span id="practice-total-badge" data-design-text-token="label-md" class="text-label-md">測驗模式 · 10 大單元大章題庫</span>
+            </span>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">選擇要練習的單元題庫</h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant">完整收錄《大滿貫生物（全）》各單元章末「試題精熟、時事素養、即時統整、資優挑戰」與閱讀題組，可自由選擇每次練習題數。</p>
+          </div>
+          <a
+            href="index.html"
+            data-component-id="button-secondary"
+            data-component-type="button"
+            data-component-variant="secondary"
+            class="self-start md:self-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-surface-container-lowest text-primary border border-primary font-label hover:bg-primary-tint transition-colors duration-state-change"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">返回首頁</span>
+          </a>
+        </div>
+
+        <!-- Volume Filter Tabs -->
+        <div id="practice-volume-bar" role="tablist" aria-label="冊別篩選" class="flex flex-wrap items-center gap-gutter-sm">
+          <button type="button" data-vol-filter="all" aria-selected="true" class="px-gutter-md py-gutter-sm rounded bg-secondary text-on-secondary font-label text-label-lg transition-colors duration-state-change">全部單元（10）</button>
+          <button type="button" data-vol-filter="vol1" aria-selected="false" class="px-gutter-md py-gutter-sm rounded bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:border-secondary hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">第一冊 · 單元 01–05</button>
+          <button type="button" data-vol-filter="vol2" aria-selected="false" class="px-gutter-md py-gutter-sm rounded bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:border-secondary hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">第二冊 · 單元 06–10</button>
+        </div>
+
+        <div id="practice-chapter-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- Step 2a: Quiz Configuration Panel (Choose Question Count, Scope, Order) -->
+      <section id="quiz-setup-view" hidden class="max-w-3xl w-full mx-auto flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+          <button
+            id="setup-back-btn"
+            type="button"
+            class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-surface-container-lowest text-primary border border-primary font-label hover:bg-primary-tint transition-colors duration-state-change"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span class="text-label-lg">返回單元題庫</span>
+          </button>
+          <a id="setup-review-link" href="learn.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:underline">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+            <span>先複習本單元重點筆記</span>
+          </a>
+        </div>
+
+        <article class="bg-surface-container-lowest/95 border border-outline-variant rounded-lg p-6 md:p-9 flex flex-col gap-8">
+          <header class="flex flex-col gap-2 border-b border-outline-variant pb-5">
+            <div class="flex items-center gap-2.5">
+              <span id="setup-unit-code" class="inline-flex items-center px-3 py-1 rounded-xs bg-secondary-container text-on-secondary-container font-mono text-mono-md tabular-nums">單元 01</span>
+              <span id="setup-unit-grade" class="font-label text-label-md text-on-surface-variant">第一冊 · 七年級上學期</span>
+            </div>
+            <h1 id="setup-unit-title" class="font-display text-headline-lg text-on-surface">生命世界概觀</h1>
+            <p id="setup-unit-meta" class="font-body text-body-md text-on-surface-variant quiz-prose"></p>
+          </header>
+
+          <!-- Config 1: Scope / Type -->
+          <div class="flex flex-col gap-3">
+            <label class="font-title text-title-md text-on-surface">1. 選擇練習範圍</label>
+            <div id="setup-scope-options" class="flex flex-wrap gap-2.5"></div>
+          </div>
+
+          <!-- Config 2: Question Count -->
+          <div class="flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label class="font-title text-title-md text-on-surface">2. 選擇一次要練習幾題</label>
+              <span id="setup-available-hint" class="font-mono text-mono-md text-primary tabular-nums">目前範圍共 0 題可選</span>
+            </div>
+            <div id="setup-count-presets" class="flex flex-wrap gap-2.5"></div>
+            <div class="flex items-center gap-3 pt-1">
+              <span class="font-body text-body-md text-on-surface-variant">或自訂題數：</span>
+              <input
+                id="setup-custom-count"
+                type="number"
+                min="1"
+                max="100"
+                value="10"
+                class="w-24 px-3 py-1.5 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-mono text-mono-md tabular-nums focus:border-primary focus:ring-primary"
+              >
+              <span class="font-body text-body-md text-on-surface-variant">題（題組內小題會成組連貫出現）</span>
+            </div>
+          </div>
+
+          <!-- Config 3: Order -->
+          <div class="flex flex-col gap-3">
+            <label class="font-title text-title-md text-on-surface">3. 出題順序</label>
+            <div id="setup-order-options" class="flex flex-wrap gap-2.5">
+              <button type="button" data-order="random" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change">隨機抽題（推薦）</button>
+              <button type="button" data-order="sequential" class="px-4 py-2 rounded bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:border-primary font-label text-label-lg transition-colors duration-state-change">依講義題號順序</button>
+            </div>
+          </div>
+
+          <footer class="pt-5 border-t border-outline-variant flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+            <span id="setup-start-summary" class="font-body text-body-md text-on-surface-variant"></span>
+            <button
+              id="start-configured-quiz-btn"
+              type="button"
+              class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded bg-secondary text-on-secondary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change"
+            >
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+              <span id="start-btn-text">開始測驗</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Step 2b: Live Quiz Runner -->
+      <section id="quiz-runner-view" hidden class="max-w-4xl w-full mx-auto flex flex-col gap-6">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+          <div class="flex items-center gap-2.5">
+            <button
+              id="back-to-setup-btn"
+              type="button"
+              class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-surface-container-lowest text-primary border border-primary font-label text-label-lg hover:bg-primary-tint transition-colors duration-state-change"
+            >
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+              <span>調整題數</span>
+            </button>
+            <button
+              id="back-to-practice-chapters"
+              type="button"
+              class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-surface-container-lowest text-on-surface-variant border border-outline-variant font-label text-label-lg hover:border-primary hover:text-on-surface transition-colors duration-state-change"
+            >
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+              <span>換單元</span>
+            </button>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span id="quiz-chapter-code" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-xs bg-secondary-container text-on-secondary-container font-mono text-mono-md tabular-nums">單元 01</span>
+            <span id="quiz-chapter-title" class="font-title text-title-md text-on-surface">生命世界概觀</span>
+          </div>
+        </div>
+
+        <!-- Progress Strip -->
+        <div id="quiz-progress-wrapper" class="flex flex-col gap-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span id="quiz-counter" class="font-mono text-mono-md text-on-surface font-semibold tabular-nums">第 1 / 10 題</span>
+              <span id="quiz-section-tag" class="inline-flex items-center px-2.5 py-0.5 rounded-xs bg-primary-tint text-on-primary-tint font-label text-label-md">試題精熟 A++</span>
+            </div>
+            <span id="quiz-score-live" class="font-mono text-mono-md text-primary font-semibold tabular-nums">目前答對：0 題</span>
+          </div>
+          <div class="w-full h-2.5 bg-surface-container-high rounded-full overflow-hidden">
+            <div id="quiz-progress-bar" class="h-full bg-primary transition-all duration-surface-enter" style="width: 10%;"></div>
+          </div>
+        </div>
+
+        <!-- Shared Passage Panel (Only visible for Question Groups / 題組) -->
+        <article id="quiz-group-panel" hidden class="bg-primary-tint/60 border border-primary/25 rounded-lg p-6 md:p-7 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">article</span>
+              <h3 id="quiz-group-title" class="font-title text-title-lg text-on-primary-tint">題組閱讀</h3>
+            </div>
+            <span id="quiz-group-subbadge" class="inline-flex items-center px-2.5 py-0.5 rounded-xs bg-surface-container-lowest text-primary font-mono text-mono-md tabular-nums">題組第 1 / 3 小題</span>
+          </div>
+          <p id="quiz-group-passage" class="font-body text-[15.5px] text-on-surface quiz-prose whitespace-pre-line"></p>
+          <div id="quiz-group-table" hidden class="overflow-x-auto"></div>
+          <div id="quiz-group-img-wrap" hidden class="flex flex-col items-start gap-1.5">
+            <img id="quiz-group-img" src="" alt="題組附圖" class="max-h-72 w-auto rounded border border-outline-variant bg-white p-1.5 cursor-zoom-in">
+            <span class="text-xs text-on-surface-variant">點擊圖片可放大檢視</span>
+          </div>
+        </article>
+
+        <!-- Question Card -->
+        <article
+          id="quiz-question-card"
+          data-component-id="card-elevated"
+          data-component-type="card"
+          data-component-variant="elevated"
+          class="bg-surface-container-lowest/95 border border-outline-variant rounded-lg p-6 md:p-9 flex flex-col gap-6"
+        >
+          <h2 id="quiz-question-text" class="font-headline text-[19px] md:text-[21px] text-on-surface quiz-prose text-pretty"></h2>
+
+          <!-- Optional Question Table -->
+          <div id="quiz-question-table" hidden class="overflow-x-auto"></div>
+
+          <!-- Optional Question Diagram -->
+          <div id="quiz-question-img-wrap" hidden class="flex flex-col items-start gap-1.5">
+            <img id="quiz-question-img" src="" alt="題目附圖" class="max-h-80 w-auto rounded border border-outline-variant bg-white p-2 cursor-zoom-in">
+            <span class="text-xs text-on-surface-variant">點擊圖片可放大檢視</span>
+          </div>
+
+          <div id="quiz-options-list" class="flex flex-col gap-3" role="radiogroup" aria-label="作答選項"></div>
+
+          <!-- Instant Feedback Panel -->
+          <div id="quiz-feedback" hidden class="rounded-md p-5 border flex flex-col gap-2">
+            <div class="flex items-center gap-gutter-sm">
+              <span id="quiz-feedback-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+              <span id="quiz-feedback-title" class="font-title text-title-md"></span>
+            </div>
+            <p id="quiz-feedback-explanation" class="font-body text-[15.5px] quiz-prose text-pretty"></p>
+          </div>
+
+          <footer class="pt-5 border-t border-outline-variant flex flex-wrap items-center justify-between gap-4">
+            <a id="review-lesson-link" href="learn.html" class="font-label text-label-lg text-primary hover:underline">查看本單元重點筆記</a>
+            <div class="flex items-center gap-gutter-sm">
+              <button
+                id="submit-answer-btn"
+                type="button"
+                disabled
+                class="inline-flex items-center justify-center gap-gutter-sm px-6 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-state-change"
+              >
+                <span>確認作答</span>
+              </button>
+              <button
+                id="next-question-btn"
+                hidden
+                type="button"
+                class="inline-flex items-center justify-center gap-gutter-sm px-6 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change"
+              >
+                <span id="next-btn-label">下一題</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </footer>
+        </article>
+
+        <!-- Summary Card (Hidden until quiz completes) -->
+        <article
+          id="quiz-summary-card"
+          hidden
+          class="bg-surface-container-lowest/95 border border-outline-variant rounded-lg p-6 md:p-9 flex flex-col gap-7"
+        >
+          <div class="flex flex-col items-center text-center gap-4">
+            <span class="w-16 h-16 rounded-full bg-success-container text-on-success-container inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">emoji_events</span>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h2 class="font-headline text-headline-lg text-on-surface">本次測驗完成！</h2>
+              <p id="summary-score-text" class="font-body text-body-lg text-on-surface-variant tabular-nums"></p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <button
+                id="retry-quiz-btn"
+                type="button"
+                class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded bg-secondary text-on-secondary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change"
+              >
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+                <span>重新抽題再練一次</span>
+              </button>
+              <button
+                id="reconfigure-quiz-btn"
+                type="button"
+                class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded bg-surface-container-lowest text-primary border border-primary font-label text-label-lg hover:bg-primary-tint transition-colors duration-state-change"
+              >
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+                <span>調整題數或範圍</span>
+              </button>
+              <button
+                id="choose-other-chapter-btn"
+                type="button"
+                class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded bg-surface-container-lowest text-on-surface-variant border border-outline-variant font-label text-label-lg hover:border-primary hover:text-on-surface transition-colors duration-state-change"
+              >
+                <span>選擇其他單元</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Wrong Answers Review -->
+          <div id="summary-review-section" hidden class="border-t border-outline-variant pt-6 flex flex-col gap-4">
+            <h3 id="summary-review-title" class="font-title text-title-lg text-on-surface">錯題檢討</h3>
+            <div id="summary-review-list" class="flex flex-col gap-4"></div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Image Zoom Lightbox -->
+    <div id="img-lightbox" hidden class="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 cursor-zoom-out">
+      <img id="img-lightbox-target" src="" alt="放大圖片" class="max-w-full max-h-[90vh] rounded-lg bg-white p-2 shadow-2xl">
+    </div>
+
+    <!-- Shared Footer -->
+    <footer class="relative z-10 border-t border-outline-variant bg-surface-container-lowest">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-on-surface-variant">
+        <span data-design-text-token="body-md" class="font-body text-body-md">生科筆記 BioLab · 國中生物學習與測驗平台</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">108 課綱自然科學領域參考編制</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="data/quizzes-vol1.js"></script>
+  <script src="data/quizzes-vol2.js"></script>
+  <script>
+    const ASSET_PREFIX = '';
+    const QUIZZES = [...(window.QUIZZES_VOL1 || []), ...(window.QUIZZES_VOL2 || [])];
+    const LEGACY_MAP = { ch1: 'u1', ch2: 'u2', ch3: 'u3', ch4: 'u6', ch5: 'u8', ch6: 'u10' };
+
+    const gridView = document.getElementById('practice-grid-view');
+    const setupView = document.getElementById('quiz-setup-view');
+    const quizView = document.getElementById('quiz-runner-view');
+    const chapterGrid = document.getElementById('practice-chapter-grid');
+    const volumeButtons = document.querySelectorAll('#practice-volume-bar [data-vol-filter]');
+    const pageBg = document.getElementById('page-bg');
+    const summaryBg = document.getElementById('quiz-summary-bg');
+
+    function setPracticeBg(view) {
+      if (!pageBg) return;
+      if (view === 'grid') {
+        if (summaryBg) summaryBg.hidden = true;
+        pageBg.hidden = false;
+        pageBg.src = ASSET_PREFIX + 'assets/bg-practice-grid.jpg';
+        pageBg.className = 'fixed inset-0 w-full h-full object-cover object-center opacity-35 pointer-events-none select-none z-0 transition-opacity duration-300';
+      } else if (view === 'setup' || view === 'quiz') {
+        if (summaryBg) summaryBg.hidden = true;
+        pageBg.hidden = false;
+        pageBg.src = ASSET_PREFIX + 'assets/bg-quiz-active.jpg';
+        pageBg.className = 'fixed inset-0 w-full h-full object-contain object-center opacity-35 pointer-events-none select-none z-0 transition-opacity duration-300';
+      } else {
+        pageBg.hidden = true;
+        if (summaryBg) {
+          document.getElementById('summary-bg-left').src = ASSET_PREFIX + 'assets/bg-quiz-summary.jpg';
+          document.getElementById('summary-bg-right').src = ASSET_PREFIX + 'assets/bg-quiz-summary-right.jpg';
+          summaryBg.hidden = false;
+        }
+      }
+    }
+
+    let activeVolFilter = 'all';
+    let activeUnit = null;
+    let activeScope = 'all';
+    let activeOrder = 'random';
+    let targetCount = 10;
+
+    // Flattened session queue: each entry has { num, section, q, options, answer, explanation, table, imgSrc, groupMeta }
+    let sessionQuestions = [];
+    let currentIndex = 0;
+    let selectedOption = null;
+    let score = 0;
+    let answered = false;
+    let wrongRecords = [];
+
+    function countUnitStats(unit) {
+      let totalQ = 0;
+      let singleQ = 0;
+      let groupCount = 0;
+      let groupQ = 0;
+      const sectionSet = new Set();
+      (unit.items || []).forEach(it => {
+        if (it.section) sectionSet.add(it.section);
+        if (it.type === 'group') {
+          groupCount += 1;
+          const n = (it.questions || []).length;
+          groupQ += n;
+          totalQ += n;
+        } else {
+          singleQ += 1;
+          totalQ += 1;
+        }
+      });
+      return { totalQ, singleQ, groupCount, groupQ, sections: Array.from(sectionSet) };
+    }
+
+    function renderHtmlTable(tb) {
+      if (!tb || !tb.rows || !tb.rows.length) return '';
+      const hasHeaders = tb.headers && tb.headers.length;
+      return `
+        <table class="w-full text-left border-collapse rounded overflow-hidden border border-outline-variant bg-surface-container-lowest">
+          ${hasHeaders ? `
+            <thead>
+              <tr class="bg-surface-container-low border-b border-outline-variant">
+                ${tb.headers.map(h => `<th class="px-4 py-2.5 font-label text-label-md text-on-surface">${h}</th>`).join('')}
+              </tr>
+            </thead>
+          ` : ''}
+          <tbody class="divide-y divide-outline-variant">
+            ${tb.rows.map(r => `
+              <tr class="even:bg-surface-container-low/40">
+                ${r.map((c, i) => `<td class="px-4 py-2.5 font-body text-[14.5px] leading-relaxed ${i === 0 ? 'font-semibold text-on-surface' : 'text-on-surface-variant'}">${c}</td>`).join('')}
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderPracticeGrid() {
+      const totalAll = QUIZZES.reduce((sum, u) => sum + countUnitStats(u).totalQ, 0);
+      document.getElementById('practice-total-badge').textContent = `測驗模式 · 10 大單元共 ${totalAll} 題`;
+
+      const visible = activeVolFilter === 'all'
+        ? QUIZZES
+        : QUIZZES.filter(u => u.volume === activeVolFilter);
+
+      chapterGrid.innerHTML = visible.map(unit => {
+        const st = countUnitStats(unit);
+        return `
+          <div
+            role="button"
+            tabindex="0"
+            data-quiz-id="${unit.id}"
+            data-component-id="card-interactive-2"
+            data-component-type="card"
+            data-component-variant="interactive"
+            class="h-full bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-secondary hover:bg-secondary-container/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary transition-colors duration-state-change ease-state-change cursor-pointer"
+          >
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-xs bg-secondary-container text-on-secondary-container font-mono text-mono-md tabular-nums">${unit.code}</span>
+                <span class="font-label text-label-md text-on-surface-variant">${unit.grade}</span>
+              </div>
+              <h2 class="font-title text-title-lg text-on-surface">${unit.title}</h2>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                ${st.sections.map(sec => `<span class="px-2 py-0.5 rounded-xs bg-surface-container-low text-on-surface-variant font-label text-[12px]">${sec}</span>`).join('')}
+              </div>
+            </div>
+            <div class="pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">共 ${st.totalQ} 題${st.groupCount ? `（含 ${st.groupCount} 題組）` : ''}</span>
+              <span class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-secondary">
+                <span>設定題數</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      chapterGrid.querySelectorAll('[data-quiz-id]').forEach(card => {
+        const open = () => openUnitSetup(card.getAttribute('data-quiz-id'));
+        card.addEventListener('click', open);
+        card.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            open();
+          }
+        });
+      });
+    }
+
+    function getFilteredItems(unit, scope) {
+      const items = unit.items || [];
+      if (scope === 'all') return items;
+      if (scope === 'single') return items.filter(it => it.type !== 'group');
+      if (scope === 'group') return items.filter(it => it.type === 'group');
+      return items.filter(it => it.section === scope);
+    }
+
+    function countItemsQuestions(items) {
+      return items.reduce((s, it) => s + (it.type === 'group' ? (it.questions || []).length : 1), 0);
+    }
+
+    function openUnitSetup(unitId) {
+      const norm = LEGACY_MAP[unitId] || unitId;
+      activeUnit = QUIZZES.find(u => u.id === norm) || QUIZZES[0];
+      activeScope = 'all';
+      activeOrder = 'random';
+
+      const st = countUnitStats(activeUnit);
+      document.getElementById('setup-unit-code').textContent = activeUnit.code;
+      document.getElementById('setup-unit-grade').textContent = activeUnit.grade;
+      document.getElementById('setup-unit-title').textContent = `${activeUnit.code}：${activeUnit.title}`;
+      document.getElementById('setup-unit-meta').textContent =
+        `本章節共收錄 ${st.totalQ} 題（單選 ${st.singleQ} 題${st.groupCount ? `、${st.groupCount} 組題組共 ${st.groupQ} 小題` : ''}），你可以依自己的時間自由決定這次要練幾題！`;
+      document.getElementById('setup-review-link').href = `learn.html?ch=${activeUnit.id}`;
+
+      targetCount = Math.min(10, st.totalQ);
+      renderSetupControls();
+
+      gridView.hidden = true;
+      quizView.hidden = true;
+      setupView.hidden = false;
+      setPracticeBg('setup');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderSetupControls() {
+      const st = countUnitStats(activeUnit);
+      const scopes = [
+        { key: 'all', label: `全部收錄（${st.totalQ} 題）` },
+        { key: 'single', label: `只練單選（${st.singleQ} 題）` }
+      ];
+      if (st.groupCount > 0) {
+        scopes.push({ key: 'group', label: `只練題組（${st.groupCount} 組 / ${st.groupQ} 題）` });
+      }
+      st.sections.forEach(sec => {
+        const cnt = countItemsQuestions(getFilteredItems(activeUnit, sec));
+        scopes.push({ key: sec, label: `${sec}（${cnt} 題）` });
+      });
+
+      const scopeEl = document.getElementById('setup-scope-options');
+      scopeEl.innerHTML = scopes.map(sc => {
+        const active = sc.key === activeScope;
+        return `<button type="button" data-scope="${sc.key}" class="${active
+          ? 'px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change'
+          : 'px-4 py-2 rounded bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:border-primary hover:text-on-surface font-label text-label-md transition-colors duration-state-change'
+        }">${sc.label}</button>`;
+      }).join('');
+
+      scopeEl.querySelectorAll('[data-scope]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeScope = btn.getAttribute('data-scope');
+          const maxAvail = countItemsQuestions(getFilteredItems(activeUnit, activeScope));
+          if (targetCount > maxAvail) targetCount = maxAvail;
+          if (targetCount < 1 && maxAvail > 0) targetCount = Math.min(10, maxAvail);
+          renderSetupControls();
+        });
+      });
+
+      const availItems = getFilteredItems(activeUnit, activeScope);
+      const maxAvail = countItemsQuestions(availItems);
+      document.getElementById('setup-available-hint').textContent = `目前範圍共 ${maxAvail} 題可選`;
+
+      const customInput = document.getElementById('setup-custom-count');
+      customInput.max = String(Math.max(1, maxAvail));
+      customInput.value = String(Math.min(Math.max(1, targetCount), Math.max(1, maxAvail)));
+      targetCount = Number(customInput.value);
+
+      const presetNums = [5, 10, 15, 20, 30].filter(n => n < maxAvail);
+      presetNums.push(maxAvail);
+      const presetsEl = document.getElementById('setup-count-presets');
+      presetsEl.innerHTML = presetNums.map(n => {
+        const isAll = n === maxAvail;
+        const active = targetCount === n;
+        return `<button type="button" data-count="${n}" class="${active
+          ? 'px-4 py-2 rounded bg-secondary text-on-secondary font-mono text-mono-md font-semibold tabular-nums transition-colors duration-state-change'
+          : 'px-4 py-2 rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:border-secondary font-mono text-mono-md tabular-nums transition-colors duration-state-change'
+        }">${isAll ? `全部（${n} 題）` : `${n} 題`}</button>`;
+      }).join('');
+
+      presetsEl.querySelectorAll('[data-count]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          targetCount = Number(btn.getAttribute('data-count'));
+          renderSetupControls();
+        });
+      });
+
+      document.querySelectorAll('#setup-order-options [data-order]').forEach(btn => {
+        const active = btn.getAttribute('data-order') === activeOrder;
+        btn.className = active
+          ? 'px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change'
+          : 'px-4 py-2 rounded bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:border-primary font-label text-label-lg transition-colors duration-state-change';
+      });
+
+      document.getElementById('setup-start-summary').textContent =
+        `預計練習：約 ${targetCount} 題（${activeOrder === 'random' ? '隨機抽題' : '依講義順序'}）`;
+      document.getElementById('start-btn-text').textContent = `開始測驗（${targetCount} 題）`;
+      document.getElementById('start-configured-quiz-btn').disabled = maxAvail === 0;
+    }
+
+    document.getElementById('setup-custom-count').addEventListener('input', e => {
+      const maxAvail = countItemsQuestions(getFilteredItems(activeUnit, activeScope));
+      let val = parseInt(e.target.value, 10);
+      if (isNaN(val) || val < 1) val = 1;
+      if (val > maxAvail) val = maxAvail;
+      targetCount = val;
+      document.getElementById('setup-start-summary').textContent =
+        `預計練習：約 ${targetCount} 題（${activeOrder === 'random' ? '隨機抽題' : '依講義順序'}）`;
+      document.getElementById('start-btn-text').textContent = `開始測驗（${targetCount} 題）`;
+      document.querySelectorAll('#setup-count-presets [data-count]').forEach(btn => {
+        const n = Number(btn.getAttribute('data-count'));
+        const active = n === targetCount;
+        btn.className = active
+          ? 'px-4 py-2 rounded bg-secondary text-on-secondary font-mono text-mono-md font-semibold tabular-nums transition-colors duration-state-change'
+          : 'px-4 py-2 rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:border-secondary font-mono text-mono-md tabular-nums transition-colors duration-state-change';
+      });
+    });
+
+    document.querySelectorAll('#setup-order-options [data-order]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeOrder = btn.getAttribute('data-order');
+        renderSetupControls();
+      });
+    });
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildSessionQuestions() {
+      const pool = getFilteredItems(activeUnit, activeScope);
+      const ordered = activeOrder === 'random' ? shuffleArray(pool) : pool.slice();
+      const flat = [];
+
+      if (targetCount >= countItemsQuestions(pool)) {
+        ordered.forEach(it => pushItemToFlat(it, flat));
+        return flat;
+      }
+
+      // Smart picker: keep question groups intact and try to hit targetCount cleanly
+      const pickedIds = new Set();
+      for (const it of ordered) {
+        if (flat.length >= targetCount) break;
+        const size = it.type === 'group' ? (it.questions || []).length : 1;
+        if (flat.length + size <= targetCount) {
+          pushItemToFlat(it, flat);
+          pickedIds.add(it.id);
+        }
+      }
+      // If we still haven't reached targetCount (e.g. only groups left), add one more item so user gets at least targetCount
+      if (flat.length < targetCount) {
+        for (const it of ordered) {
+          if (pickedIds.has(it.id)) continue;
+          pushItemToFlat(it, flat);
+          pickedIds.add(it.id);
+          if (flat.length >= targetCount) break;
+        }
+      }
+      return flat;
+    }
+
+    function pushItemToFlat(it, flat) {
+      if (it.type === 'group') {
+        const qs = it.questions || [];
+        qs.forEach((sq, idx) => {
+          flat.push({
+            id: sq.id || `${it.id}-${idx + 1}`,
+            num: sq.num || String(idx + 1),
+            section: it.section || '閱讀題組',
+            q: sq.q,
+            options: sq.options,
+            answer: sq.answer,
+            explanation: sq.explanation,
+            table: sq.table || null,
+            imgSrc: sq.imgSrc || null,
+            groupMeta: {
+              title: it.title || it.section || '題組',
+              passage: it.passage || '',
+              table: it.table || null,
+              imgSrc: it.imgSrc || null,
+              subIdx: idx + 1,
+              subTotal: qs.length
+            }
+          });
+        });
+      } else {
+        flat.push({
+          id: it.id,
+          num: it.num || '',
+          section: it.section || '試題精熟 A++',
+          q: it.q,
+          options: it.options,
+          answer: it.answer,
+          explanation: it.explanation,
+          table: it.table || null,
+          imgSrc: it.imgSrc || null,
+          groupMeta: null
+        });
+      }
+    }
+
+    function startConfiguredQuiz() {
+      sessionQuestions = buildSessionQuestions();
+      if (!sessionQuestions.length) return;
+      currentIndex = 0;
+      score = 0;
+      wrongRecords = [];
+
+      document.getElementById('quiz-chapter-code').textContent = activeUnit.code;
+      document.getElementById('quiz-chapter-title').textContent = activeUnit.title;
+      document.getElementById('review-lesson-link').href = `learn.html?ch=${activeUnit.id}`;
+
+      document.getElementById('quiz-question-card').hidden = false;
+      document.getElementById('quiz-progress-wrapper').hidden = false;
+      document.getElementById('quiz-summary-card').hidden = true;
+
+      gridView.hidden = true;
+      setupView.hidden = true;
+      quizView.hidden = false;
+      setPracticeBg('quiz');
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderQuestion() {
+      const total = sessionQuestions.length;
+      const item = sessionQuestions[currentIndex];
+      selectedOption = null;
+      answered = false;
+
+      document.getElementById('quiz-counter').textContent = `第 ${currentIndex + 1} / ${total} 題`;
+      document.getElementById('quiz-section-tag').textContent = item.section + (item.num ? ` · 原題號 ${item.num}` : '');
+      document.getElementById('quiz-score-live').textContent = `目前答對：${score} 題`;
+      document.getElementById('quiz-progress-bar').style.width = `${((currentIndex + 1) / total) * 100}%`;
+
+      // Group panel
+      const gPanel = document.getElementById('quiz-group-panel');
+      if (item.groupMeta) {
+        gPanel.hidden = false;
+        document.getElementById('quiz-group-title').textContent = item.groupMeta.title;
+        document.getElementById('quiz-group-subbadge').textContent = `題組第 ${item.groupMeta.subIdx} / ${item.groupMeta.subTotal} 小題`;
+        const gPass = document.getElementById('quiz-group-passage');
+        gPass.textContent = item.groupMeta.passage;
+        gPass.hidden = !item.groupMeta.passage;
+
+        const gTable = document.getElementById('quiz-group-table');
+        if (item.groupMeta.table) {
+          gTable.innerHTML = renderHtmlTable(item.groupMeta.table);
+          gTable.hidden = false;
+        } else {
+          gTable.hidden = true;
+          gTable.innerHTML = '';
+        }
+
+        const gImgWrap = document.getElementById('quiz-group-img-wrap');
+        const gImg = document.getElementById('quiz-group-img');
+        if (item.groupMeta.imgSrc) {
+          gImg.onerror = () => { gImgWrap.hidden = true; };
+          gImg.src = ASSET_PREFIX + item.groupMeta.imgSrc;
+          gImgWrap.hidden = false;
+        } else {
+          gImgWrap.hidden = true;
+          gImg.removeAttribute('src');
+        }
+      } else {
+        gPanel.hidden = true;
+      }
+
+      // Question text, optional table & image
+      document.getElementById('quiz-question-text').textContent = item.q;
+
+      const qTable = document.getElementById('quiz-question-table');
+      if (item.table) {
+        qTable.innerHTML = renderHtmlTable(item.table);
+        qTable.hidden = false;
+      } else {
+        qTable.hidden = true;
+        qTable.innerHTML = '';
+      }
+
+      const qImgWrap = document.getElementById('quiz-question-img-wrap');
+      const qImg = document.getElementById('quiz-question-img');
+      if (item.imgSrc) {
+        qImg.onerror = () => { qImgWrap.hidden = true; };
+        qImg.src = ASSET_PREFIX + item.imgSrc;
+        qImgWrap.hidden = false;
+      } else {
+        qImgWrap.hidden = true;
+        qImg.removeAttribute('src');
+      }
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const optionsEl = document.getElementById('quiz-options-list');
+      optionsEl.innerHTML = item.options.map((opt, idx) => `
+        <button
+          type="button"
+          data-opt-idx="${idx}"
+          class="w-full text-left px-5 py-4 rounded-md border border-outline-variant bg-surface-container-lowest hover:border-primary hover:bg-primary-tint/60 flex items-start gap-3.5 transition-colors duration-state-change"
+        >
+          <span class="w-7 h-7 mt-0.5 rounded-xs bg-surface-container-low text-on-surface font-mono text-mono-md inline-flex items-center justify-center shrink-0">${letters[idx]}</span>
+          <span class="font-body text-[16px] text-on-surface quiz-prose">${opt}</span>
+        </button>
+      `).join('');
+
+      optionsEl.querySelectorAll('[data-opt-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (answered) return;
+          selectedOption = Number(btn.getAttribute('data-opt-idx'));
+          optionsEl.querySelectorAll('[data-opt-idx]').forEach(b => {
+            b.classList.remove('border-primary', 'bg-primary-tint');
+            b.classList.add('border-outline-variant', 'bg-surface-container-lowest');
+          });
+          btn.classList.remove('border-outline-variant', 'bg-surface-container-lowest');
+          btn.classList.add('border-primary', 'bg-primary-tint');
+          document.getElementById('submit-answer-btn').disabled = false;
+        });
+      });
+
+      document.getElementById('quiz-feedback').hidden = true;
+      document.getElementById('submit-answer-btn').hidden = false;
+      document.getElementById('submit-answer-btn').disabled = true;
+      document.getElementById('next-question-btn').hidden = true;
+    }
+
+    document.getElementById('submit-answer-btn').addEventListener('click', () => {
+      if (selectedOption === null || answered) return;
+      answered = true;
+      const item = sessionQuestions[currentIndex];
+      const isCorrect = selectedOption === item.answer;
+      if (isCorrect) {
+        score += 1;
+      } else {
+        wrongRecords.push({ item, chosen: selectedOption, index: currentIndex + 1 });
+      }
+
+      const optionsEl = document.getElementById('quiz-options-list');
+      optionsEl.querySelectorAll('[data-opt-idx]').forEach(btn => {
+        const idx = Number(btn.getAttribute('data-opt-idx'));
+        btn.classList.remove('border-primary', 'bg-primary-tint', 'border-outline-variant', 'bg-surface-container-lowest');
+        if (idx === item.answer) {
+          btn.classList.add('border-success', 'bg-success-container');
+        } else if (idx === selectedOption && !isCorrect) {
+          btn.classList.add('border-error', 'bg-error-container');
+        } else {
+          btn.classList.add('border-outline-variant', 'bg-surface-container-lowest', 'opacity-60');
+        }
+      });
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const feedback = document.getElementById('quiz-feedback');
+      const icon = document.getElementById('quiz-feedback-icon');
+      const title = document.getElementById('quiz-feedback-title');
+      const exp = document.getElementById('quiz-feedback-explanation');
+
+      feedback.className = `rounded-md p-5 border flex flex-col gap-2 ${
+        isCorrect
+          ? 'bg-success-container border-success text-on-success-container'
+          : 'bg-error-container border-error text-on-error-container'
+      }`;
+      icon.textContent = isCorrect ? 'check_circle' : 'cancel';
+      title.textContent = isCorrect
+        ? '答對了！觀念很清楚'
+        : `答錯了，正確答案是 (${letters[item.answer]})`;
+      exp.textContent = item.explanation;
+      feedback.hidden = false;
+
+      document.getElementById('quiz-score-live').textContent = `目前答對：${score} 題`;
+      document.getElementById('submit-answer-btn').hidden = true;
+      document.getElementById('next-btn-label').textContent =
+        currentIndex < sessionQuestions.length - 1 ? '下一題' : '查看測驗結果';
+      document.getElementById('next-question-btn').hidden = false;
+    });
+
+    document.getElementById('next-question-btn').addEventListener('click', () => {
+      if (currentIndex < sessionQuestions.length - 1) {
+        currentIndex += 1;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        showSummary();
+      }
+    });
+
+    function showSummary() {
+      const total = sessionQuestions.length;
+      const pct = Math.round((score / total) * 100);
+      document.getElementById('quiz-group-panel').hidden = true;
+      document.getElementById('quiz-question-card').hidden = true;
+      document.getElementById('quiz-progress-wrapper').hidden = true;
+      document.getElementById('summary-score-text').textContent =
+        `你在「${activeUnit.code} ${activeUnit.title}」本次作答 ${total} 題，共答對 ${score} 題（正確率 ${pct}%）`;
+
+      const reviewSec = document.getElementById('summary-review-section');
+      const reviewList = document.getElementById('summary-review-list');
+      const letters = ['A', 'B', 'C', 'D'];
+      if (wrongRecords.length > 0) {
+        reviewSec.hidden = false;
+        document.getElementById('summary-review-title').textContent = `錯題檢討（共 ${wrongRecords.length} 題）`;
+        reviewList.innerHTML = wrongRecords.map(rec => `
+          <div class="rounded-md border border-outline-variant bg-surface-container-low/60 p-5 flex flex-col gap-2">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="px-2 py-0.5 rounded-xs bg-error-container text-on-error-container font-mono">第 ${rec.index} 題</span>
+              <span class="px-2 py-0.5 rounded-xs bg-surface-container-lowest border border-outline-variant text-on-surface-variant">${rec.item.section}${rec.item.num ? ` · 原題號 ${rec.item.num}` : ''}</span>
+            </div>
+            <p class="font-title text-[16px] text-on-surface quiz-prose">${rec.item.q}</p>
+            <p class="font-body text-[14.5px] text-error">你的作答：(${letters[rec.chosen]}) ${rec.item.options[rec.chosen]}</p>
+            <p class="font-body text-[14.5px] text-primary font-semibold">正確答案：(${letters[rec.item.answer]}) ${rec.item.options[rec.item.answer]}</p>
+            <p class="font-body text-[14.5px] text-on-surface-variant quiz-prose">解析：${rec.item.explanation}</p>
+          </div>
+        `).join('');
+      } else {
+        reviewSec.hidden = false;
+        document.getElementById('summary-review-title').textContent = '🎉 全部答對，太強了！';
+        reviewList.innerHTML = '<p class="font-body text-body-md text-on-surface-variant">這次練習沒有任何錯題，可以試著提高題數或挑戰「資優挑戰 A++」喔！</p>';
+      }
+
+      document.getElementById('quiz-summary-card').hidden = false;
+      setPracticeBg('summary');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Lightbox zoom
+    const lightbox = document.getElementById('img-lightbox');
+    const lightboxTarget = document.getElementById('img-lightbox-target');
+    ['quiz-question-img', 'quiz-group-img'].forEach(id => {
+      document.getElementById(id).addEventListener('click', e => {
+        if (!e.target.src) return;
+        lightboxTarget.src = e.target.src;
+        lightbox.hidden = false;
+      });
+    });
+    lightbox.addEventListener('click', () => { lightbox.hidden = true; });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') lightbox.hidden = true; });
+
+    // Navigation bindings
+    document.getElementById('setup-back-btn').addEventListener('click', () => {
+      setupView.hidden = true;
+      gridView.hidden = false;
+      setPracticeBg('grid');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    document.getElementById('start-configured-quiz-btn').addEventListener('click', startConfiguredQuiz);
+    document.getElementById('back-to-setup-btn').addEventListener('click', () => {
+      quizView.hidden = true;
+      setupView.hidden = false;
+      setPracticeBg('setup');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    document.getElementById('back-to-practice-chapters').addEventListener('click', () => {
+      quizView.hidden = true;
+      gridView.hidden = false;
+      setPracticeBg('grid');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    document.getElementById('retry-quiz-btn').addEventListener('click', startConfiguredQuiz);
+    document.getElementById('reconfigure-quiz-btn').addEventListener('click', () => {
+      quizView.hidden = true;
+      setupView.hidden = false;
+      setPracticeBg('setup');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    document.getElementById('choose-other-chapter-btn').addEventListener('click', () => {
+      quizView.hidden = true;
+      gridView.hidden = false;
+      setPracticeBg('grid');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    volumeButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeVolFilter = btn.getAttribute('data-vol-filter');
+        volumeButtons.forEach(b => {
+          const active = b === btn;
+          b.setAttribute('aria-selected', String(active));
+          b.className = active
+            ? 'px-gutter-md py-gutter-sm rounded bg-secondary text-on-secondary font-label text-label-lg transition-colors duration-state-change'
+            : 'px-gutter-md py-gutter-sm rounded bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:border-secondary hover:text-on-surface font-label text-label-lg transition-colors duration-state-change';
+        });
+        setPracticeBg('grid');
+    renderPracticeGrid();
+      });
+    });
+
+    setPracticeBg('grid');
+    renderPracticeGrid();
+    const params = new URLSearchParams(window.location.search);
+    const initialCh = params.get('ch');
+    if (initialCh && (QUIZZES.some(q => q.id === initialCh) || LEGACY_MAP[initialCh])) {
+      openUnitSetup(initialCh);
+    }
+  </script>
+</body>
+</html>

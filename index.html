@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首頁 — 生科筆記 BioLab</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col relative">
+    <img src="assets/bg.png" alt="" aria-hidden="true" class="fixed inset-0 w-full h-full object-cover object-top opacity-35 pointer-events-none select-none z-0">
+    <!-- Shared App Header -->
+    <header class="sticky top-0 z-20 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-6xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <a href="index.html" class="flex items-center gap-gutter-sm text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+          <span class="w-8 h-8 rounded bg-primary text-on-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">biotech</span>
+          </span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">生科筆記 BioLab</span>
+        </a>
+
+        <nav aria-label="主要導覽" class="flex items-center gap-gutter-sm">
+          <a href="index.html" aria-current="page" class="px-gutter-md py-gutter-sm rounded bg-primary-tint text-on-primary-tint font-label">
+            <span data-design-text-token="label-lg" class="text-label-lg">首頁</span>
+          </a>
+          <a href="learn.html" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="text-label-lg">章節學習</span>
+          </a>
+          <a href="practice.html" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="text-label-lg">題目練習</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content: Minimalist Launcher -->
+    <main class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-page-margin py-section flex flex-col gap-section">
+      <!-- Centered Focal Greeting -->
+      <section class="max-w-2xl mx-auto text-center flex flex-col items-center gap-gutter-md">
+        <span
+          data-component-id="badge-status"
+          data-component-type="badge"
+          data-component-variant="status"
+          role="status"
+          class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-xs bg-primary-tint text-on-primary-tint font-label"
+        >
+          <span data-design-text-token="label-md" class="text-label-md">108 課綱 · 國中生物（全）</span>
+        </span>
+        <h1
+          data-component-id="typography-display"
+          data-component-type="typography"
+          data-component-variant="display"
+          data-design-text-token="display-lg"
+          class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance"
+        >選擇你的學習方式</h1>
+        <p
+          data-component-id="typography-body"
+          data-component-type="typography"
+          data-component-variant="body"
+          data-design-text-token="body-lg"
+          class="font-body text-body-lg text-on-surface-variant text-pretty"
+        >依《大滿貫生物（全）》10 大單元編排，先透過章節重點筆記建立清楚觀念，再到測驗區進行題目練習與即時訂正。</p>
+      </section>
+
+      <!-- Dual Mode Portal Cards -->
+      <section aria-label="學習模式選擇" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+        <!-- Mode 1: Learn -->
+        <article
+          data-component-id="card-action"
+          data-component-type="card"
+          data-component-variant="action"
+          class="h-full bg-surface-container-lowest border border-outline-variant rounded p-gutter-xl flex flex-col justify-between gap-gutter-xl hover:border-primary transition-colors duration-state-change"
+        >
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <span class="w-11 h-11 rounded bg-primary-tint text-on-primary-tint inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu_book</span>
+              </span>
+              <span
+                data-component-id="badge-numeric"
+                data-component-type="badge"
+                data-component-variant="numeric"
+                role="status"
+                class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-xs bg-primary-tint text-on-primary-tint font-mono tabular-nums"
+              >
+                <span data-design-text-token="mono-md" class="text-mono-md">10 大單元</span>
+              </span>
+            </div>
+
+            <header class="flex flex-col gap-gutter-sm">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">章節重點學習</h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">完整收錄第一冊與第二冊共 10 個生物單元，點選單元後即可閱讀精選重點整理、構造比較表與關鍵觀念。</p>
+            </header>
+
+            <ul class="flex flex-col gap-gutter-sm pt-gutter-sm text-on-surface-variant">
+              <li class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md">第一冊（生命概觀至恆定性）與第二冊（生殖至生態環境）全收錄</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md">段考與會考必考比較表格與實驗重點提示</span>
+              </li>
+            </ul>
+          </div>
+
+          <footer class="pt-gutter-lg border-t border-outline-variant flex items-center justify-between gap-gutter-md">
+            <a
+              href="learn.html"
+              data-component-id="button-with-icon"
+              data-component-type="button"
+              data-component-variant="with-icon"
+              class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-primary text-on-primary font-label hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change"
+            >
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">前往章節學習</span>
+            </a>
+          </footer>
+        </article>
+
+        <!-- Mode 2: Practice -->
+        <article
+          data-component-id="card-action"
+          data-component-type="card"
+          data-component-variant="action"
+          class="h-full bg-surface-container-lowest border border-outline-variant rounded p-gutter-xl flex flex-col justify-between gap-gutter-xl hover:border-secondary transition-colors duration-state-change"
+        >
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <span class="w-11 h-11 rounded bg-secondary-container text-on-secondary-container inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">quiz</span>
+              </span>
+              <span
+                data-component-id="badge-numeric"
+                data-component-type="badge"
+                data-component-variant="numeric"
+                role="status"
+                class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-xs bg-secondary-container text-on-secondary-container font-mono tabular-nums"
+              >
+                <span data-design-text-token="mono-md" class="text-mono-md">526 題實戰題庫</span>
+              </span>
+            </div>
+
+            <header class="flex flex-col gap-gutter-sm">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">章節題目練習</h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">完整收錄 10 大單元章末大題庫與閱讀題組，可自由選擇每次練習題數與範圍，即時批改並附詳細解析。</p>
+            </header>
+
+            <ul class="flex flex-col gap-gutter-sm pt-gutter-sm text-on-surface-variant">
+              <li class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md">涵蓋試題精熟、時事素養、即時統整與資優挑戰（含 35 組題組）</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md">自由決定一次練幾題（5 / 10 / 15 / 20 / 30 題或自訂）＋錯題檢討</span>
+              </li>
+            </ul>
+          </div>
+
+          <footer class="pt-gutter-lg border-t border-outline-variant flex items-center justify-between gap-gutter-md">
+            <a
+              href="practice.html"
+              data-component-id="button-with-icon"
+              data-component-type="button"
+              data-component-variant="with-icon"
+              class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-secondary text-on-secondary font-label hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary transition-opacity duration-state-change ease-state-change"
+            >
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_note</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">前往題目練習</span>
+            </a>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Compact 10-Unit Overview Strip (Vol 1 & Vol 2 Balanced Columns) -->
+      <section aria-label="收錄單元一覽" class="border-t border-outline-variant pt-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">收錄單元總覽（共 10 單元）</h2>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">點選任一單元卡片即可直接進入重點學習</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+          <!-- Volume 1: Units 1-5 -->
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between px-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary">第一冊（七年級上學期）</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">單元 01 – 05</span>
+            </div>
+            <div class="flex flex-col gap-gutter-sm">
+              <a href="learn.html?ch=u1" class="bg-surface-container-low border border-outline-variant rounded px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm hover:border-primary hover:bg-primary-tint transition-colors duration-state-change">
+                <div class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">單元 01</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">生命世界概觀</span>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">第一冊</span>
+              </a>
+              <a href="learn.html?ch=u2" class="bg-surface-container-low border border-outline-variant rounded px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm hover:border-primary hover:bg-primary-tint transition-colors duration-state-change">
+                <div class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">單元 02</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">養分與能量</span>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">第一冊</span>
+              </a>
+              <a href="learn.html?ch=u3" class="bg-surface-container-low border border-outline-variant rounded px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm hover:border-primary hover:bg-primary-tint transition-colors duration-state-change">
+                <div class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">單元 03</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">運輸作用</span>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">第一冊</span>
+              </a>
+              <a href="learn.html?ch=u4" class="bg-surface-container-low border border-outline-variant rounded px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm hover:border-primary hover:bg-primary-tint transition-colors duration-state-change">
+                <div class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">單元 04</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">協調作用</span>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">第一冊</span>
+              </a>
+              <a href="learn.html?ch=u5" class="bg-surface-container-low border border-outline-variant rounded px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm hover:border-primary hover:bg-primary-tint transition-colors duration-state-change">
+                <div class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">單元 05</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">恆定性</span>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">第一冊</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Volume 2: Units 6-10 -->
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between px-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-secondary">第二冊（七年級下學期）</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">單元 06 – 10</span>
+            </div>
+            <div class="flex flex-col gap-gutter-sm">
+              <a href="learn.html?ch=u6" class="bg-surface-container-low border border-outline-variant rounded px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm hover:border-primary hover:bg-primary-tint transition-colors duration-state-change">
+                <div class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">單元 06</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">生殖</span>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">第二冊</span>
+              </a>
+              <a href="learn.html?ch=u7" class="bg-surface-container-low border border-outline-variant rounded px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm hover:border-primary hover:bg-primary-tint transition-colors duration-state-change">
+                <div class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">單元 07</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">遺傳</span>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">第二冊</span>
+              </a>
+              <a href="learn.html?ch=u8" class="bg-surface-container-low border border-outline-variant rounded px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm hover:border-primary hover:bg-primary-tint transition-colors duration-state-change">
+                <div class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">單元 08</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">演化</span>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">第二冊</span>
+              </a>
+              <a href="learn.html?ch=u9" class="bg-surface-container-low border border-outline-variant rounded px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm hover:border-primary hover:bg-primary-tint transition-colors duration-state-change">
+                <div class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">單元 09</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">生物圈的生物</span>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">第二冊</span>
+              </a>
+              <a href="learn.html?ch=u10" class="bg-surface-container-low border border-outline-variant rounded px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm hover:border-primary hover:bg-primary-tint transition-colors duration-state-change">
+                <div class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">單元 10</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">生物與環境</span>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">第二冊</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="border-t border-outline-variant bg-surface-container-lowest">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-on-surface-variant">
+        <span data-design-text-token="body-md" class="font-body text-body-md">生科筆記 BioLab · 國中生物學習與測驗平台</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">108 課綱自然科學領域參考編制</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
