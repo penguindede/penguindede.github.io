@@ -15,10 +15,45 @@
     .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
     .quiz-prose { line-height: 1.9; letter-spacing: 0.025em; }
+    #pdf-export-sheet { display: none; }
+    @media print {
+      @page { size: A4; margin: 14mm 14mm; }
+      html, body { background: #ffffff !important; color: #111827 !important; margin: 0 !important; padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      #app-shell { display: none !important; }
+      #pdf-export-sheet { display: block !important; font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; color: #111827; }
+      .pdf-header { border-bottom: 2px solid #005235; padding-bottom: 10px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+      .pdf-title { font-family: 'Noto Serif TC', 'Noto Sans TC', serif; font-size: 20px; font-weight: 700; color: #005235; margin: 0 0 4px 0; }
+      .pdf-meta { font-size: 12px; color: #4b5563; margin: 0; line-height: 1.6; }
+      .pdf-group-box { background: #f3f7f4; border: 1px solid #c7ddd0; border-left: 4px solid #005235; border-radius: 6px; padding: 12px 14px; margin: 14px 0 10px 0; break-inside: avoid; page-break-inside: avoid; }
+      .pdf-group-title { font-size: 13.5px; font-weight: 700; color: #003823; margin: 0 0 6px 0; }
+      .pdf-group-passage { font-size: 12.5px; line-height: 1.75; color: #1f2937; white-space: pre-line; margin: 0; }
+      .pdf-q-card { border: 1px solid #d1d5db; border-radius: 6px; padding: 12px 14px; margin-bottom: 12px; break-inside: avoid; page-break-inside: avoid; background: #ffffff; }
+      .pdf-q-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 11px; color: #4b5563; }
+      .pdf-badge { display: inline-block; padding: 1px 7px; border-radius: 4px; font-weight: 600; font-size: 11px; }
+      .pdf-badge-num { background: #e9f3ea; color: #003823; }
+      .pdf-badge-wrong { background: #fee2e2; color: #991b1b; }
+      .pdf-badge-right { background: #dcfce7; color: #166534; }
+      .pdf-badge-sec { background: #f3f4f6; color: #374151; border: 1px solid #e5e7eb; }
+      .pdf-q-text { font-size: 13.5px; font-weight: 600; line-height: 1.75; margin: 0 0 8px 0; color: #111827; }
+      .pdf-img { max-height: 210px; max-width: 100%; width: auto; height: auto; display: block; margin: 8px 0; border: 1px solid #e5e7eb; border-radius: 4px; padding: 4px; background: #ffffff; }
+      .pdf-table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 12px; }
+      .pdf-table th, .pdf-table td { border: 1px solid #cbd5e1; padding: 5px 8px; text-align: left; }
+      .pdf-table th { background: #f1f5f9; font-weight: 600; }
+      .pdf-opts { list-style: none; padding: 0; margin: 6px 0 0 0; }
+      .pdf-opts li { font-size: 12.5px; line-height: 1.7; padding: 3px 7px; border-radius: 4px; margin-bottom: 2px; }
+      .pdf-opt-correct { background: #ecfdf5; color: #065f46; font-weight: 600; }
+      .pdf-opt-wrong { background: #fef2f2; color: #991b1b; }
+      .pdf-answer-box { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #d1d5db; font-size: 12px; line-height: 1.7; color: #374151; }
+      .pdf-ans-line { margin: 0 0 4px 0; }
+      .pdf-exp { margin: 0; color: #4b5563; }
+      .pdf-key-section { margin-top: 16px; padding-top: 12px; border-top: 2px solid #005235; break-before: page; page-break-before: always; }
+      .pdf-key-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 10px; font-size: 12px; }
+      .pdf-key-item { border: 1px solid #d1d5db; border-radius: 4px; padding: 4px 8px; text-align: center; }
+    }
   </style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased">
-  <div class="min-h-screen flex flex-col relative">
+  <div id="app-shell" class="min-h-screen flex flex-col relative">
     <img id="page-bg" src="assets/bg-practice-grid.jpg" alt="" aria-hidden="true" class="fixed inset-0 w-full h-full object-cover object-center opacity-35 pointer-events-none select-none z-0 transition-opacity duration-300">
 
     <!-- Summary View Side-Margin Background Layer (Matched Sky-Blue Base + Left/Right Portraits) -->
@@ -326,6 +361,39 @@
             </div>
           </div>
 
+          <!-- PDF Export Bar -->
+          <div class="rounded-lg border border-primary/25 bg-primary-tint/45 p-5 flex flex-col gap-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">picture_as_pdf</span>
+                <h3 class="font-title text-title-md text-on-surface">輸出本次練習題目（PDF）</h3>
+              </div>
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                <input id="pdf-include-answers" type="checkbox" checked class="rounded border-outline-variant text-primary focus:ring-primary">
+                <span class="font-body text-[14px] text-on-surface">附解答與詳解（取消勾選即為空白重練卷）</span>
+              </label>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <button
+                id="export-wrong-pdf-btn"
+                type="button"
+                class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container disabled:opacity-45 disabled:cursor-not-allowed transition-colors duration-state-change"
+              >
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                <span id="export-wrong-pdf-label">匯出錯題 PDF</span>
+              </button>
+              <button
+                id="export-all-pdf-btn"
+                type="button"
+                class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-surface-container-lowest text-primary border border-primary font-label text-label-lg hover:bg-primary-tint transition-colors duration-state-change"
+              >
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+                <span id="export-all-pdf-label">匯出全部題目 PDF</span>
+              </button>
+            </div>
+            <p class="font-body text-[13px] text-on-surface-variant">點擊後會開啟系統列印視窗，將目的地選為「另存為 PDF」即可下載（自動保留題組文章、表格與講義附圖）。</p>
+          </div>
+
           <!-- Wrong Answers Review -->
           <div id="summary-review-section" hidden class="border-t border-outline-variant pt-6 flex flex-col gap-4">
             <h3 id="summary-review-title" class="font-title text-title-lg text-on-surface">錯題檢討</h3>
@@ -348,6 +416,9 @@
       </div>
     </footer>
   </div>
+
+  <!-- Dedicated Printable PDF Export Sheet (Visible only in @media print) -->
+  <section id="pdf-export-sheet" aria-hidden="true"></section>
 
   <script src="data/quizzes-vol1.js"></script>
   <script src="data/quizzes-vol2.js"></script>
@@ -398,6 +469,7 @@
     let selectedOption = null;
     let score = 0;
     let answered = false;
+    let answeredRecords = [];
     let wrongRecords = [];
 
     function countUnitStats(unit) {
@@ -688,6 +760,7 @@
             table: sq.table || null,
             imgSrc: sq.imgSrc || null,
             groupMeta: {
+              groupId: it.id,
               title: it.title || it.section || '題組',
               passage: it.passage || '',
               table: it.table || null,
@@ -718,6 +791,7 @@
       if (!sessionQuestions.length) return;
       currentIndex = 0;
       score = 0;
+      answeredRecords = [];
       wrongRecords = [];
 
       document.getElementById('quiz-chapter-code').textContent = activeUnit.code;
@@ -841,10 +915,12 @@
       answered = true;
       const item = sessionQuestions[currentIndex];
       const isCorrect = selectedOption === item.answer;
+      const record = { item, chosen: selectedOption, isCorrect, index: currentIndex + 1 };
+      answeredRecords.push(record);
       if (isCorrect) {
         score += 1;
       } else {
-        wrongRecords.push({ item, chosen: selectedOption, index: currentIndex + 1 });
+        wrongRecords.push(record);
       }
 
       const optionsEl = document.getElementById('quiz-options-list');
@@ -904,6 +980,18 @@
       document.getElementById('summary-score-text').textContent =
         `你在「${activeUnit.code} ${activeUnit.title}」本次作答 ${total} 題，共答對 ${score} 題（正確率 ${pct}%）`;
 
+      const wrongPdfBtn = document.getElementById('export-wrong-pdf-btn');
+      const wrongPdfLabel = document.getElementById('export-wrong-pdf-label');
+      const allPdfLabel = document.getElementById('export-all-pdf-label');
+      if (wrongRecords.length > 0) {
+        wrongPdfBtn.disabled = false;
+        wrongPdfLabel.textContent = `匯出錯題 PDF（${wrongRecords.length} 題）`;
+      } else {
+        wrongPdfBtn.disabled = true;
+        wrongPdfLabel.textContent = '本次無錯題可匯出';
+      }
+      allPdfLabel.textContent = `匯出全部題目 PDF（${answeredRecords.length} 題）`;
+
       const reviewSec = document.getElementById('summary-review-section');
       const reviewList = document.getElementById('summary-review-list');
       const letters = ['A', 'B', 'C', 'D'];
@@ -932,6 +1020,158 @@
       setPracticeBg('summary');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+
+    function escHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderPdfTable(tb) {
+      if (!tb || !tb.rows || !tb.rows.length) return '';
+      const hasHeaders = tb.headers && tb.headers.length;
+      return `
+        <table class="pdf-table">
+          ${hasHeaders ? `<thead><tr>${tb.headers.map(h => `<th>${escHtml(h)}</th>`).join('')}</tr></thead>` : ''}
+          <tbody>
+            ${tb.rows.map(r => `<tr>${r.map(c => `<td>${escHtml(c)}</td>`).join('')}</tr>`).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function exportPracticePdf(mode) {
+      const records = mode === 'wrong' ? wrongRecords : answeredRecords;
+      if (!records.length) return;
+
+      const includeAnswers = document.getElementById('pdf-include-answers').checked;
+      const letters = ['A', 'B', 'C', 'D'];
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      const dateStamp = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}`;
+      const dateDisplay = `${now.getFullYear()}/${pad(now.getMonth() + 1)}/${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+      const modeTitle = mode === 'wrong' ? '錯題訂正本' : '全部練習題目';
+      const versionLabel = includeAnswers ? '含解答與詳解' : '空白重練卷（末頁附簡答）';
+      const total = answeredRecords.length;
+      const pct = total ? Math.round((score / total) * 100) : 0;
+
+      const shownGroups = new Set();
+      const bodyParts = [];
+
+      records.forEach((rec, i) => {
+        const it = rec.item;
+        if (it.groupMeta) {
+          const gKey = it.groupMeta.groupId || `${it.groupMeta.title}|${it.groupMeta.passage.slice(0, 20)}`;
+          if (!shownGroups.has(gKey)) {
+            shownGroups.add(gKey);
+            bodyParts.push(`
+              <div class="pdf-group-box">
+                <p class="pdf-group-title">【題組】${escHtml(it.groupMeta.title)}</p>
+                ${it.groupMeta.passage ? `<p class="pdf-group-passage">${escHtml(it.groupMeta.passage)}</p>` : ''}
+                ${it.groupMeta.table ? renderPdfTable(it.groupMeta.table) : ''}
+                ${it.groupMeta.imgSrc ? `<img class="pdf-img" src="${escHtml(ASSET_PREFIX + it.groupMeta.imgSrc)}" alt="題組附圖">` : ''}
+              </div>
+            `);
+          }
+        }
+
+        const optHtml = it.options.map((opt, idx) => {
+          let cls = '';
+          let tag = '';
+          if (includeAnswers) {
+            if (idx === it.answer) {
+              cls = 'pdf-opt-correct';
+              tag = idx === rec.chosen ? '  ✓（你的作答・正解）' : '  ✓（正解）';
+            } else if (idx === rec.chosen && !rec.isCorrect) {
+              cls = 'pdf-opt-wrong';
+              tag = '  ✕（你的作答）';
+            }
+          }
+          return `<li class="${cls}">(${letters[idx]}) ${escHtml(opt)}${tag}</li>`;
+        }).join('');
+
+        const statusBadge = includeAnswers
+          ? (rec.isCorrect
+              ? '<span class="pdf-badge pdf-badge-right">答對</span>'
+              : '<span class="pdf-badge pdf-badge-wrong">錯題</span>')
+          : '';
+
+        const answerBox = includeAnswers ? `
+          <div class="pdf-answer-box">
+            <p class="pdf-ans-line"><strong>你的作答：</strong>(${letters[rec.chosen]})　｜　<strong>正確答案：</strong>(${letters[it.answer]})</p>
+            <p class="pdf-exp"><strong>解析：</strong>${escHtml(it.explanation)}</p>
+          </div>
+        ` : '';
+
+        bodyParts.push(`
+          <div class="pdf-q-card">
+            <div class="pdf-q-meta">
+              <span class="pdf-badge pdf-badge-num">第 ${i + 1} 題${mode === 'wrong' ? `（原測驗第 ${rec.index} 題）` : ''}</span>
+              ${statusBadge}
+              <span class="pdf-badge pdf-badge-sec">${escHtml(it.section)}${it.num ? ` · 原題號 ${escHtml(it.num)}` : ''}</span>
+            </div>
+            <p class="pdf-q-text">${escHtml(it.q)}</p>
+            ${it.table ? renderPdfTable(it.table) : ''}
+            ${it.imgSrc ? `<img class="pdf-img" src="${escHtml(ASSET_PREFIX + it.imgSrc)}" alt="題目附圖">` : ''}
+            <ul class="pdf-opts">${optHtml}</ul>
+            ${answerBox}
+          </div>
+        `);
+      });
+
+      const blankKeyHtml = !includeAnswers ? `
+        <div class="pdf-key-section">
+          <h3 class="pdf-title" style="font-size:16px;">參考簡答（${escHtml(activeUnit.code)} ${escHtml(activeUnit.title)} · ${modeTitle}）</h3>
+          <div class="pdf-key-grid">
+            ${records.map((rec, i) => `<div class="pdf-key-item"><strong>第 ${i + 1} 題：</strong>(${letters[rec.item.answer]})</div>`).join('')}
+          </div>
+        </div>
+      ` : '';
+
+      const sheet = document.getElementById('pdf-export-sheet');
+      sheet.innerHTML = `
+        <header class="pdf-header">
+          <div>
+            <h1 class="pdf-title">會考生物總複習 — ${escHtml(modeTitle)}</h1>
+            <p class="pdf-meta">${escHtml(activeUnit.code)}：${escHtml(activeUnit.title)}（${escHtml(activeUnit.grade)}）｜ ${escHtml(versionLabel)}</p>
+          </div>
+          <div style="text-align:right;">
+            <p class="pdf-meta">輸出題數：${records.length} 題（本次答對 ${score} / ${total} 題，正確率 ${pct}%）</p>
+            <p class="pdf-meta">輸出時間：${escHtml(dateDisplay)}</p>
+          </div>
+        </header>
+        ${bodyParts.join('')}
+        ${blankKeyHtml}
+      `;
+
+      const prevTitle = document.title;
+      const safeUnit = `${activeUnit.code.replace(/\s+/g, '')}_${activeUnit.title}`;
+      const modeSlug = mode === 'wrong' ? `錯題${records.length}題` : `全部${records.length}題`;
+      document.title = `會考生物總複習_${safeUnit}_${modeSlug}_${dateStamp}`;
+
+      const restoreTitle = () => {
+        document.title = prevTitle;
+        window.removeEventListener('afterprint', restoreTitle);
+      };
+      window.addEventListener('afterprint', restoreTitle);
+
+      const imgs = Array.from(sheet.querySelectorAll('img'));
+      const waitImgs = imgs.map(img => img.complete ? Promise.resolve() : new Promise(res => {
+        img.addEventListener('load', res, { once: true });
+        img.addEventListener('error', res, { once: true });
+      }));
+      const timeout = new Promise(res => setTimeout(res, 1500));
+
+      Promise.race([Promise.all(waitImgs), timeout]).then(() => {
+        window.print();
+        setTimeout(restoreTitle, 3000);
+      });
+    }
+
+    document.getElementById('export-wrong-pdf-btn').addEventListener('click', () => exportPracticePdf('wrong'));
+    document.getElementById('export-all-pdf-btn').addEventListener('click', () => exportPracticePdf('all'));
 
     // Lightbox zoom
     const lightbox = document.getElementById('img-lightbox');
